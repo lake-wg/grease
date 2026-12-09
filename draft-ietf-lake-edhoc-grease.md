@@ -292,7 +292,7 @@ Since draft-amsuess-lake-edhoc-grease-00:
 
 Since draft-amsuess-core-edhoc-grease-01:
 
-* Update references to RFC9528 🎉
+* Update references to RFC9528
 * Change target WG to LAKE, renaming to draft-amsuess-lake-edhoc-grease
 * Process RFC9170
   - Add a section on failure processing
