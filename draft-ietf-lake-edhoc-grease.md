@@ -111,7 +111,7 @@ Senders SHOULD consider the properties of the network their messages are sent ov
 and refrain from applying GREASE when its use would be detrimental to the network
 (for example, they might use it less frequently when the added size causes fragmentation of the message).
 
-On networks where the data added by the grease EAD items does not significantly impact the network,
+On networks where the data added by the GREASE EAD items does not significantly impact the network,
 senders SHOULD irregularly send arbitrary (possibly random) GREASE EAD items with their messages
 to ensure that errors resulting from the use of GREASE are detected.
 
