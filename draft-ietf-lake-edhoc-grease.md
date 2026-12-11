@@ -103,7 +103,7 @@ It is expected that future documents register additional values with the same se
 
 ## Use of GREASE EAD items by message senders
 
-A sender of an LAKE message MAY include an arbitrary number of GREASE EAD items,
+A sender of a LAKE message MAY include an arbitrary number of GREASE EAD items,
 with any or no ead_value (that is, with or without a byte string of any usable length).
 Both parties (the Initiator and the Responder) can send GREASE EAD items in any LAKE message, without any need for coordination.
 
@@ -158,7 +158,7 @@ at any position in its sequence of preferred cipher suites.
 A Responder MUST NOT support any of these GREASE cipher suites
 and MUST treat them like any other cipher suite it does not support.
 
-Thus, a GREASE cipher suite never occurs as the selected cipher suite,
+As the Initiator does not expect the Responder to support it, a GREASE cipher suite never occurs as the selected cipher suite,
 i.e., it is never specified as the last cipher suite in LAKE message_1.
 An Initiator whose offer of a GREASE cipher suite is accepted through cipher suite negotiation ({{Section 6.3 of RFC9528}})
 needs to discontinue the protocol.
