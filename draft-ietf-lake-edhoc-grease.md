@@ -103,7 +103,7 @@ It is expected that future documents register additional values with the same se
 
 ## Use of GREASE EAD items by message senders
 
-A sender of an LAKE message MAY include an arbitrary number of GREASE EAD items,
+A sender of a LAKE message MAY include an arbitrary number of GREASE EAD items,
 with any or no ead_value (that is, with or without a byte string of any usable length).
 Both parties (the Initiator and the Responder) can send GREASE EAD items in any LAKE message, without any need for coordination.
 
@@ -111,7 +111,7 @@ Senders SHOULD consider the properties of the network their messages are sent ov
 and refrain from applying GREASE when its use would be detrimental to the network
 (for example, they might use it less frequently when the added size causes fragmentation of the message).
 
-On networks where the data added by the grease EAD items does not significantly impact the network,
+On networks where the data added by the GREASE EAD items does not significantly impact the network,
 senders SHOULD irregularly send arbitrary (possibly random) GREASE EAD items with their messages
 to ensure that errors resulting from the use of GREASE are detected.
 
@@ -158,7 +158,7 @@ at any position in its sequence of preferred cipher suites.
 A Responder MUST NOT support any of these GREASE cipher suites
 and MUST treat them like any other cipher suite it does not support.
 
-Thus, a GREASE cipher suite never occurs as the selected cipher suite,
+As the Initiator does not expect the Responder to support it, a GREASE cipher suite never occurs as the selected cipher suite,
 i.e., it is never specified as the last cipher suite in LAKE message_1.
 An Initiator whose offer of a GREASE cipher suite is accepted through cipher suite negotiation ({{Section 6.3 of RFC9528}})
 needs to discontinue the protocol.
@@ -292,7 +292,7 @@ Since draft-amsuess-lake-edhoc-grease-00:
 
 Since draft-amsuess-core-edhoc-grease-01:
 
-* Update references to RFC9528 🎉
+* Update references to RFC9528
 * Change target WG to LAKE, renaming to draft-amsuess-lake-edhoc-grease
 * Process RFC9170
   - Add a section on failure processing
