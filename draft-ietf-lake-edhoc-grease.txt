@@ -3,9 +3,9 @@
 
 
 LAKE                                                           C. Amsüss
-Internet-Draft                                           2 November 2026
+Internet-Draft                                          26 December 2026
 Intended status: Informational                                          
-Expires: 6 May 2027
+Expires: 29 June 2027
 
 
  Applying Generate Random Extensions And Sustain Extensibility (GREASE)
@@ -16,10 +16,10 @@ Abstract
 
    This document applies the extensibility mechanism GREASE (Generate
    Random Extensions And Sustain Extensibility), which was pioneered for
-   TLS, to the ecosystem of the LAKE protocol (also called EDHOC).  It
-   reserves a set of External Authorization Data (EAD) labels and
-   unusable cipher suites that may be included in messages to ensure
-   peers correctly handle unknown values.
+   TLS, to the ecosystem of the Lightweight Authenticated Key Exchange
+   (LAKE).  It reserves a set of External Authorization Data (EAD)
+   labels and unusable cipher suites that may be included in messages to
+   ensure peers correctly handle unknown values.
 
 Discussion Venues
 
@@ -48,7 +48,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 May 2027.
+   This Internet-Draft will expire on 29 June 2027.
 
 Copyright Notice
 
@@ -92,8 +92,8 @@ Table of Contents
 
    This document applies the extensibility mechanism GREASE (Generate
    Random Extensions And Sustain Extensibility), which was pioneered for
-   TLS in [RFC8701], to the LAKE (also called EDHOC) [RFC9528])
-   ecosystem.
+   TLS in [RFC8701], to the Lightweight Authenticated Key Exchange
+   (LAKE, [RFC9528]) ecosystem.
 
    Section 1 of [RFC8701] and Section 3.3 of [RFC9170] provide
    comprehensive motivation for adding such extensions;
@@ -140,11 +140,12 @@ Table of Contents
    BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all
    capitals, as shown here.
 
-   While EDHOC was originally an abbreviation for "Ephemeral Diffie-
-   Hellman Over COSE", that abbreviation has been deprecated by the
-   working group, given that not all methods use Ephemeral Diffie-
-   Hellman any more.  Since that deprecation, the names EDHOC and LAKE
-   are used interchangably.
+   This document uses the acronym LAKE, expanded to Lightweight
+   Authenticated Key Exchange, to denote the protocol specified as EDHOC
+   in [RFC9528].  LAKE is also used in place of EDHOC in descriptive
+   terms such as LAKE message_1 or LAKE EAD item.  Identifiers defined
+   literally in [RFC9528] or in IANA registries (e.g., EDHOC_Exporter,
+   the EDHOC registries, media types, and URIs) are unchanged.
 
 2.  The GREASE EAD labels
 
@@ -163,7 +164,7 @@ Table of Contents
 
 2.1.  Use of GREASE EAD items by message senders
 
-   A sender of an LAKE message MAY include an arbitrary number of GREASE
+   A sender of a LAKE message MAY include an arbitrary number of GREASE
    EAD items, with any or no ead_value (that is, with or without a byte
    string of any usable length).  Both parties (the Initiator and the
    Responder) can send GREASE EAD items in any LAKE message, without any
@@ -174,7 +175,7 @@ Table of Contents
    detrimental to the network (for example, they might use it less
    frequently when the added size causes fragmentation of the message).
 
-   On networks where the data added by the grease EAD items does not
+   On networks where the data added by the GREASE EAD items does not
    significantly impact the network, senders SHOULD irregularly send
    arbitrary (possibly random) GREASE EAD items with their messages to
    ensure that errors resulting from the use of GREASE are detected.
@@ -233,11 +234,12 @@ Table of Contents
    A Responder MUST NOT support any of these GREASE cipher suites and
    MUST treat them like any other cipher suite it does not support.
 
-   Thus, a GREASE cipher suite never occurs as the selected cipher
-   suite, i.e., it is never specified as the last cipher suite in LAKE
-   message_1.  An Initiator whose offer of a GREASE cipher suite is
-   accepted through cipher suite negotiation (Section 6.3 of [RFC9528])
-   needs to discontinue the protocol.
+   As the Initiator does not expect the Responder to support it, a
+   GREASE cipher suite never occurs as the selected cipher suite, i.e.,
+   it is never specified as the last cipher suite in LAKE message_1.  An
+   Initiator whose offer of a GREASE cipher suite is accepted through
+   cipher suite negotiation (Section 6.3 of [RFC9528]) needs to
+   discontinue the protocol.
 
 4.  Processing of GREASE-related failures
 
@@ -343,9 +345,9 @@ Table of Contents
    [I-D.ietf-core-comi]
               Veillette, M., Van der Stok, P., Pelov, A., Bierman, A.,
               and C. Bormann, "CoAP Management Interface (CORECONF)",
-              Work in Progress, Internet-Draft, draft-ietf-core-comi-22,
-              2 November 2026, <https://datatracker.ietf.org/doc/html/
-              draft-ietf-core-comi-22>.
+              Work in Progress, Internet-Draft, draft-ietf-core-comi-23,
+              11 December 2026, <https://datatracker.ietf.org/doc/html/
+              draft-ietf-core-comi-23>.
 
 Appendix A.  Using extension points beyond successful LAKE runs
 
@@ -366,6 +368,9 @@ Appendix B.  Change Log
 
 
    // This section is to be removed before publication.
+
+   Since draft-ietf-lake-edhoc-grease-04: Align with WG's handling of
+   the EDHOC-LAKE renaming.
 
    Since draft-ietf-lake-edhoc-grease-03: Address Marco's shepherd
    review.
@@ -439,7 +444,7 @@ Appendix B.  Change Log
 
    Since draft-amsuess-core-edhoc-grease-01:
 
-   *  Update references to RFC9528 🎉
+   *  Update references to RFC9528
 
    *  Change target WG to LAKE, renaming to draft-amsuess-lake-edhoc-
       grease
